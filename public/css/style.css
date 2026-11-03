@@ -96,6 +96,11 @@ body {
 .word-cloud span:nth-child(12) { --anchor: 50%; --x: 0.12em; --y: 0.14em; }
 
 .content-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: clamp(24px, 5svh, 48px) clamp(16px, 4vw, 48px);
   position: relative;
   isolation: isolate;
   flex: 1;
@@ -104,8 +109,45 @@ body {
   border: 1px solid #fff;
 }
 
+.menu-item {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  margin: clamp(6px, 1svh, 10px) 0;
+  padding: 6px 12px;
+  border: 1px solid #fff;
+  text-align: center;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.5;
+}
+
+.menu-text {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+}
+
+.menu-text-layer {
+  display: block;
+  text-shadow: 0 0 2px #e0ffe0;
+}
+
+.menu-text-layer + .menu-text-layer {
+  position: absolute;
+  inset: 0;
+  text-shadow: 0 0 7px #e0ffe0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.menu-text-layer:nth-child(3) {
+  text-shadow: 0 0 13px #e0ffe0;
+}
+
 .content-frame::before,
-.content-frame::after {
+.content-frame::after,
+.menu-item::before,
+.menu-item::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -114,12 +156,14 @@ body {
   pointer-events: none;
 }
 
-.content-frame::before {
+.content-frame::before,
+.menu-item::before {
   border-color: #fff;
   filter: blur(1px);
 }
 
-.content-frame::after {
+.content-frame::after,
+.menu-item::after {
   box-shadow:
     0 0 3px rgb(255 255 255 / 60%),
     0 0 11px rgb(224 255 224 / 24%),
