@@ -4,8 +4,9 @@ vibehomepage は、静的な HTML に Vanilla JavaScript で動的な要素を�
 HTML、CSS、JavaScript は変換せずに配信し、Node.js の標準ライブラリだけで HTTP サーバーを構成する。
 
 開発指示は [AGENTS.md](AGENTS.md)、サーバーの設計は [docs/server-design.md](docs/server-design.md) に記載する。
-ランタイムの導入スクリプトを用意している。
-サーバーと公開用ファイルは未配置のため、ランタイムの導入だけではページを開けない。
+公開用ファイルは `public/`、配信サーバーは `server/server.mjs` に配置する。
+ページは発光するタイトル、薄くぼかした英単語の背景、空のコンテンツ枠で構成する。
+英単語は固定位置に配置し、再読み込みや時間の経過で移動しない。
 
 ## ランタイムの導入
 
@@ -73,7 +74,7 @@ Linux を対象に追加するときは、CPU とディストリビューショ�
 
 ## 起動と停止
 
-サーバーの実装後、プロジェクトのルートで次のコマンドを実行する。
+ランタイムの導入後、プロジェクトのルートで次のコマンドを実行する。
 
 ```powershell
 .\runtime\node\node.exe .\server\server.mjs
