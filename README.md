@@ -4,6 +4,7 @@ vibehomepage は、静的な HTML に Vanilla JavaScript で動的な要素を�
 HTML、CSS、JavaScript は変換せずに配信し、Node.js の標準ライブラリだけで HTTP サーバーを構成する。
 
 開発指示は [AGENTS.md](AGENTS.md)、サーバーの設計は [docs/server-design.md](docs/server-design.md) に記載する。
+文字と枠線の発光、配置、余白の再利用方法は [画面の表現と再利用](docs/ui-design.md) に記載する。
 公開用ファイルは `public/`、配信サーバーは `server/server.mjs` に配置する。
 ページは発光するタイトル、薄くぼかした英単語の背景、仮のメニューを並べたコンテンツ枠で構成する。
 英単語は固定位置に配置し、再読み込みや時間の経過で移動しない。
