@@ -4,33 +4,72 @@ vibehomepage は、静的な HTML に Vanilla JavaScript で動的な要素を�
 HTML、CSS、JavaScript は変換せずに配信し、Node.js の標準ライブラリだけで HTTP サーバーを構成する。
 
 開発指示は [AGENTS.md](AGENTS.md)、サーバーの設計は [docs/server-design.md](docs/server-design.md) に記載する。
-現在は設計ドキュメントのみを配置しており、サーバー、公開用ファイル、ランタイムは未配置である。
-以下は実装後に使用する導入・起動手順であり、ランタイムの配置だけではサーバーは起動できない。
+ランタイムの導入スクリプトを用意している。
+サーバーと公開用ファイルは未配置のため、ランタイムの導入だけではページを開けない。
 
-## ランタイムの配置
+## ランタイムの導入
 
-初期採用バージョンは Node.js 26.13.0 LTS とする。
-ランタイムは [Node.js 公式配布一覧](https://nodejs.org/download/release/v26.13.0/) から取得する。
-初期の対象 OS は Windows とし、実行する PC の CPU アーキテクチャに応じて次の ZIP を選ぶ。
+Node.js 26.13.0 LTS の公式スタンドアローン配布物を `runtime/node/` に配置する。
+バージョンは [.node-version](.node-version) で管理し、両方のスクリプトが同じ値を読み込む。
+[Node.js 公式配布一覧](https://nodejs.org/download/release/v26.13.0/) から、Windows の CPU に対応する ZIP を自動で選ぶ。
 
 | 対象 | 配布物 |
 | --- | --- |
 | Windows x64 | `node-v26.13.0-win-x64.zip` |
 | Windows ARM64 | `node-v26.13.0-win-arm64.zip` |
 
-1. 対象の ZIP と、同じ配布一覧の `SHASUMS256.txt` を取得する。
-2. PowerShell の `Get-FileHash -Algorithm SHA256 -LiteralPath <ZIPのパス>` で ZIP の SHA-256 を計算し、`SHASUMS256.txt` の対象ファイルの値と一致することを確認する。
-3. ZIP を展開し、展開先ディレクトリの内容を `runtime/node/` に配置する。
-   `runtime/node/node.exe` が存在することを確認し、配布物に含まれるライセンス類も保持する。
-4. プロジェクトのルートで次のコマンドを実行し、`v26.13.0` が表示されることを確認する。
+x64 または ARM64 の Windows を対象とし、Node.js 26.13.0 が対応する OS で実行する。
+プロジェクトへの書き込み権限と `https://nodejs.org/` への HTTPS 接続が必要であり、管理者権限は不要である。
+
+### コマンドプロンプトで導入する
+
+プロジェクトのルートで次のコマンドを実行する。
+
+```bat
+scripts\install-runtime.cmd
+```
+
+`.cmd` は Windows 標準の `curl.exe`、`certutil.exe`、`tar.exe` を使用し、PowerShell を呼び出さない。
+必要なツールがない場合はエラーで終了する。
+
+### PowerShell で導入する
+
+Windows PowerShell 5.1 以降、または Windows 上の PowerShell 7 で次のコマンドを実行する。
+
+```powershell
+.\scripts\install-runtime.ps1
+```
+
+`.ps1` は PowerShell のダウンロード、ハッシュ計算、ZIP 展開機能を使用する。
+実行ポリシーによって起動できない場合は、`.cmd` を使用する。
+どちらもスクリプトの配置場所を基準に処理するため、別の作業ディレクトリから絶対パスを指定して実行できる。
+
+### 配置結果を確認する
+
+スクリプトは ZIP と `SHASUMS256.txt` を公式サイトから取得し、SHA-256 の一致を確認してから展開する。
+展開した `node.exe --version` が指定したバージョンと一致した場合だけ、ライセンス類を含む配布物全体を `runtime/node/` へ移動する。
+検証に失敗した場合は終了コード `1` で終了し、ランタイムとして配置しない。
+正常終了の終了コードは `0` である。
+
+プロジェクトのルートで次のコマンドを実行し、`v26.13.0` が表示されることを確認する。
 
 ```powershell
 .\runtime\node\node.exe --version
 ```
 
 グローバルインストール、PATH の変更、npm による依存関係のインストールは不要である。
-ランタイムを更新するときは、公式の LTS リリースと変更内容を確認し、配布物とチェックサムを再取得して動作を検証したうえで、この文書のバージョンと配布物名を更新する。
-他の OS を対象に追加するときは、対応する公式配布物、配置方法、起動方法をこの文書に追加する。
+`runtime/` は Git の管理対象から除外する。
+既存の `runtime/node/` は上書きしないため、再導入する場合は既存のディレクトリを別の場所へ移してから実行する。
+
+両方のスクリプトは `runtime/.install-node/` を作業領域として確保し、同時実行を防ぐ。
+通常の終了時には作業領域を削除する。
+強制終了などで作業領域が残った場合は、別の導入処理が動いていないことを確認してから `runtime/.install-node/` を削除し、再実行する。
+
+更新時は公式の LTS リリースと変更内容を確認し、`.node-version` と、この文書および設計書のバージョンと配布物名を更新する。
+その後、既存のランタイムを退避し、再導入と動作確認を行う。
+
+Linux でも公式のスタンドアローン配布物を直接配置して実行でき、Docker は必須ではない。
+Linux を対象に追加するときは、CPU とディストリビューションの要件に合う配布物を選び、導入・起動手順を追加する。
 
 ## 起動と停止
 

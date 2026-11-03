@@ -4,6 +4,7 @@
 
 サーバーは Node.js の標準ライブラリだけで実装し、静的ファイルの配信と必要な HTTP 処理を担当する。
 初期採用バージョンは Node.js 26.13.0 LTS とし、公式スタンドアローン配布物をプロジェクト内に配置して使用する。
+バージョンは `.node-version` で管理し、Windows 用の導入スクリプトは `scripts/install-runtime.cmd` と `scripts/install-runtime.ps1` に配置する。
 配布物、配置方法、起動コマンドは [README.md](../README.md) に記載する。
 この文書は実装方針を定めるものであり、現時点ではサーバーを実装していない。
 
@@ -17,6 +18,10 @@ HTML の生成や JavaScript、CSS の変換は行わず、公開用ファイル
 vibehomepage/
 ├─ AGENTS.md
 ├─ README.md
+├─ .node-version
+├─ scripts/
+│  ├─ install-runtime.cmd
+│  └─ install-runtime.ps1
 ├─ docs/
 │  └─ server-design.md
 ├─ runtime/
