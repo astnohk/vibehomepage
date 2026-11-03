@@ -49,18 +49,15 @@ body {
   line-height: inherit;
   letter-spacing: 0.035em;
   white-space: nowrap;
-}
-
-.title-layer {
-  display: block;
-  text-shadow: 0 0 var(--blur) #fff;
-}
-
-.title-layer + .title-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  user-select: none;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 7px #fff,
+    0 0 11px #fff,
+    0 0 17px #fff,
+    0 0 23px #fff,
+    0 0 37px #fff,
+    0 0 43px #fff,
+    0 0 61px #fff;
 }
 
 .word-cloud {
@@ -122,26 +119,12 @@ body {
 }
 
 .menu-text {
-  position: relative;
   display: inline-block;
   color: transparent;
-}
-
-.menu-text-layer {
-  display: block;
-  text-shadow: 0 0 2px #e0ffe0;
-}
-
-.menu-text-layer + .menu-text-layer {
-  position: absolute;
-  inset: 0;
-  text-shadow: 0 0 7px #e0ffe0;
-  pointer-events: none;
-  user-select: none;
-}
-
-.menu-text-layer:nth-child(3) {
-  text-shadow: 0 0 13px #e0ffe0;
+  text-shadow:
+    0 0 2px #e0ffe0,
+    0 0 7px #e0ffe0,
+    0 0 13px #e0ffe0;
 }
 
 .content-frame::before,
