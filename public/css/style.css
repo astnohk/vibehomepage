@@ -120,11 +120,44 @@ body {
 
 .menu-text {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: transparent;
   text-shadow:
     0 0 2px #e0ffe0,
     0 0 7px #e0ffe0,
     0 0 13px #e0ffe0;
+}
+
+.menu-item[role="button"] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.menu-item:focus-visible,
+.menu-item[aria-pressed="true"] {
+  outline: 1px solid #e0ffe0;
+  outline-offset: 5px;
+  box-shadow: 0 0 5px 5px rgb(224 255 224 / 24%);
+}
+
+.menu-item.is-dragging {
+  z-index: 1;
+  background: #101010;
+  cursor: grabbing;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .content-frame::before,

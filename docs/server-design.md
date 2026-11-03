@@ -40,6 +40,7 @@ vibehomepage/
    ├─ css/
    │  └─ style.css
    └─ js/
+      └─ menu.js
 ```
 
 `runtime/` は導入スクリプトが作成し、Git の管理対象から除外する。
@@ -48,8 +49,8 @@ vibehomepage/
 `public/` だけを静的ファイルの公開対象とする。
 `server/`、`runtime/`、`docs/`、`.git/` など、公開用ディレクトリの外にあるファイルは配信しない。
 将来、サーバー側に保存領域を設ける場合も `public/` の外に配置する。
-公開用ファイルは現在 HTML と CSS で構成する。
-ブラウザー側の JavaScript は、動的な処理が必要になった段階で `public/js/` へ追加する。
+公開用ファイルは HTML、CSS、JavaScript で構成する。
+ブラウザー側の `public/js/menu.js` はメニューの並べ替えと項目の追加を担当し、ES Modules として読み込む。
 
 ## 起動と設定
 
