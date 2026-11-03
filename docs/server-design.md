@@ -16,30 +16,40 @@ HTML の生成や JavaScript、CSS の変換は行わず、公開用ファイル
 
 ```text
 vibehomepage/
-├─ AGENTS.md
-├─ README.md
+├─ .gitignore
 ├─ .node-version
+├─ AGENTS.md
+├─ LICENSE
+├─ README.md
+├─ diary.md
 ├─ scripts/
 │  ├─ install-runtime.cmd
 │  └─ install-runtime.ps1
 ├─ docs/
-│  └─ server-design.md
+│  ├─ server-design.md
+│  └─ ui-design.md
 ├─ runtime/
 │  └─ node/
-│     └─ node.exe
+│     ├─ node.exe
+│     ├─ LICENSE
+│     └─ …
 ├─ server/
 │  └─ server.mjs
 └─ public/
    ├─ index.html
    ├─ css/
+   │  └─ style.css
    └─ js/
 ```
+
+`runtime/` は導入スクリプトが作成し、Git の管理対象から除外する。
+図ではランタイム内のファイルを一部省略しているが、実際には公式配布物全体を保持する。
 
 `public/` だけを静的ファイルの公開対象とする。
 `server/`、`runtime/`、`docs/`、`.git/` など、公開用ディレクトリの外にあるファイルは配信しない。
 将来、サーバー側に保存領域を設ける場合も `public/` の外に配置する。
 公開用ファイルは現在 HTML と CSS で構成する。
-ブラウザー側の JavaScript は、動的な処理が必要になった段階で追加する。
+ブラウザー側の JavaScript は、動的な処理が必要になった段階で `public/js/` へ追加する。
 
 ## 起動と設定
 
@@ -62,25 +72,44 @@ vibehomepage/
 リクエストは次の順序で処理する。
 
 1. リクエストの URL を解析し、パスとクエリーを分離する。
-   URL やパスの符号化が不正な場合は `400 Bad Request` を返す。
+   URL が `/` で始まらない場合や、クエリーを含む URL 内の `%` の直後が16進数2桁でない場合は `400 Bad Request` を返す。
+   パスだけを一度復号し、復号できない場合や、後述するパスの検証に通らない場合も `400 Bad Request` を返す。
 2. パスが `/api` または `/api/` 以下の場合は API の処理へ渡す。
    初期構成では API を実装せず、`404 Not Found` を返す。
 3. その他のパスは静的ファイルとして扱い、`GET` と `HEAD` だけを受け付ける。
    その他のメソッドには `Allow: GET, HEAD` を付けて `405 Method Not Allowed` を返す。
 4. `/` は `public/index.html` に対応させる。
    その他のディレクトリに対する一覧表示や、暗黙のインデックスファイル探索は行わない。
-5. パスの検証後にファイルを開き、種類に応じた `Content-Type` を付けて返す。
+   公開用ディレクトリと結合したパスが公開範囲外となる場合や、拡張子が未対応の場合は `404 Not Found` を返す。
+5. 実体パスも公開範囲内であることを確認してからファイルを開く。
+   実体パスが公開範囲外なら `400 Bad Request`、ファイルが存在しない場合や通常のファイルでない場合は `404 Not Found` を返す。
+   通常のファイルには、種類に応じた `Content-Type` とファイルサイズを示す `Content-Length` を付けて返す。
    `HEAD` は `GET` と同じ応答ヘッダーを返し、本文を送らない。
 
-パスは一度だけ復号し、NUL、バックスラッシュ、`.` または `..` のセグメント、ドットで始まるセグメントを拒否する。
+復号したパスに NUL、バックスラッシュ、`.` または `..` のセグメント、ドットで始まるセグメントがあれば拒否する。
+この検証は API の振り分けやメソッドの判定より先に行い、例えば `/api/.hidden` も `400 Bad Request` とする。
 公開用ディレクトリと結合したパスは `path.relative()` などで包含関係を検証し、単純な文字列の前方一致だけで判定しない。
 実体パスについても公開範囲内であることを確認し、公開用ディレクトリにシンボリックリンクやジャンクションを配置しない運用とする。
 これにより、URL の細工やリンクを経由して公開範囲外のファイルを読み出すことを防ぐ。
 
 静的配信では、対応する拡張子と `Content-Type` の表を明示的に管理する。
-HTML、CSS、JavaScript、JSON、画像など、使用する形式を表へ追加し、未対応の拡張子や非公開対象のパスは `404 Not Found` とする。
-テキスト形式には適切な UTF-8 の指定を付け、`X-Content-Type-Options: nosniff` を返す。
-開発時は `Cache-Control: no-store` を返し、編集前のファイルがキャッシュから表示されることを避ける。
+現在は `server/server.mjs` の `types` で次の形式に対応し、拡張子の大文字と小文字は区別しない。
+
+| 拡張子 | `Content-Type` |
+| --- | --- |
+| `.html` | `text/html; charset=utf-8` |
+| `.css` | `text/css; charset=utf-8` |
+| `.js` | `text/javascript; charset=utf-8` |
+| `.json` | `application/json; charset=utf-8` |
+| `.svg` | `image/svg+xml` |
+| `.png` | `image/png` |
+| `.jpg` | `image/jpeg` |
+| `.webp` | `image/webp` |
+| `.ico` | `image/x-icon` |
+
+未対応の拡張子は `404 Not Found` とするため、例えば `.jpeg` や `.mjs` を公開用ファイルに使う場合は先に `types` へ追加する。
+アプリケーションが返す応答には、エラー応答も含めて `X-Content-Type-Options: nosniff` と `Cache-Control: no-store` を付ける。
+前者はブラウザーによる種類の推測を抑え、後者は編集前のファイルがキャッシュから表示されることを避ける。
 ファイルはストリームで配信し、大きなファイル全体をメモリーへ読み込まない。
 
 ## エラーと停止
