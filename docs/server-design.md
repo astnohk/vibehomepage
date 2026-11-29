@@ -40,6 +40,12 @@ vibehomepage/
    │  └─ style.css
    ├─ js/
    │  └─ menu.js
+   ├─ wave-boat/
+   │  ├─ index.html
+   │  ├─ wave-boat.css
+   │  └─ wave-boat.js
+   ├─ svm-plane/
+   │  └─ main.js
    ├─ wave-field/
    │  ├─ index.html
    │  ├─ wave.css

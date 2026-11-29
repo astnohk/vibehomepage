@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  background: #101010;
+  color: #e0ffe0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #101010;
+  color: #e0ffe0;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#wave-boat-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+#wave-boat-canvas:active {
+  cursor: grabbing;
+}
+
+.controls {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.control-button {
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid #fff;
+  background: rgb(16 16 16 / 84%);
+  color: #e0ffe0;
+  font-size: 13px;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow:
+    0 0 3px rgb(255 255 255 / 45%),
+    0 0 9px rgb(224 255 224 / 22%);
+}
+
+.control-button:focus-visible {
+  outline: 1px solid #e0ffe0;
+  outline-offset: 3px;
+}
+
+.control-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

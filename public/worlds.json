@@ -1,5 +1,21 @@
 [
   {
+    "id": "wave-boat",
+    "title": "wave-boat",
+    "type": "iframe",
+    "src": "./wave-boat/index.html",
+    "width": 680,
+    "height": 600
+  },
+  {
+    "id": "svm-plane",
+    "title": "svm-plane",
+    "type": "module",
+    "src": "./svm-plane/main.js",
+    "width": 640,
+    "height": 600
+  },
+  {
     "id": "wave-field",
     "title": "wave-field",
     "type": "iframe",
