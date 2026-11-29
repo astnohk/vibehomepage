@@ -1,0 +1,34 @@
+[
+  {
+    "id": "wave-field",
+    "title": "wave-field",
+    "type": "iframe",
+    "src": "./wave-field/index.html",
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "orbit-lattice",
+    "title": "orbit-lattice",
+    "type": "module",
+    "src": "./orbit-lattice/main.js",
+    "width": 640,
+    "height": 480
+  },
+  {
+    "id": "automata-grid",
+    "title": "automata-grid",
+    "type": "iframe",
+    "src": "./automata-grid/index.html",
+    "width": 560,
+    "height": 640
+  },
+  {
+    "id": "vector-drift",
+    "title": "vector-drift",
+    "type": "module",
+    "src": "./vector-drift/main.js",
+    "width": 720,
+    "height": 480
+  }
+]

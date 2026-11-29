@@ -30,23 +30,9 @@
         </div>
       </header>
       <main class="content-frame" aria-label="コンテンツ">
-        <div class="menu-item">
-          <span class="menu-text">back</span>
-        </div>
-        <div class="menu-item">
-          <span class="menu-text">future</span>
-        </div>
-        <div class="menu-item">
-          <span class="menu-text">intent</span>
-        </div>
-        <div class="menu-item">
-          <span class="menu-text">you</span>
-        </div>
-        <div class="menu-item">
-          <span class="menu-text">start</span>
-        </div>
+        <div class="world-stage" data-manifest="./worlds.json"></div>
       </main>
-      <p id="menu-reorder-help" class="visually-hidden">ドラッグして上下を入れ替えられます。キーボードでは Space または Enter キーで選び、上下矢印キーで移動し、もう一度 Space または Enter キーで確定します。Escape キーで取り消します。</p>
+      <p id="menu-reorder-help" class="visually-hidden">項目を選ぶと拡大して直接操作でき、枠外をクリックするか Escape キーで縮小表示へ戻せます。縮小表示の項目はドラッグまたは Shift キーと矢印キーで順序を入れ替えられます。</p>
       <div id="menu-reorder-status" class="visually-hidden" role="status"></div>
     </div>
   </body>

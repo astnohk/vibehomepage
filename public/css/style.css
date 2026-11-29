@@ -97,7 +97,7 @@ body {
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
-  padding: clamp(24px, 5svh, 48px) clamp(16px, 4vw, 48px);
+  padding: clamp(20px, 4svh, 40px) clamp(16px, 3vw, 40px);
   position: relative;
   isolation: isolate;
   flex: 1;
@@ -106,46 +106,152 @@ body {
   border: 1px solid #fff;
 }
 
-.menu-item {
+.world-stage {
   position: relative;
+  width: 100%;
+  min-height: 240px;
+  transition: height 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.world-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
   isolation: isolate;
-  flex: none;
-  margin: clamp(6px, 1svh, 10px) 0;
-  padding: 6px 12px;
+  background: #101010;
   border: 1px solid #fff;
-  text-align: center;
-  font-size: clamp(18px, 2vw, 24px);
-  line-height: 1.5;
+  transition:
+    transform 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    height 1s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.menu-text {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  color: transparent;
-  text-shadow:
-    0 0 2px #e0ffe0,
-    0 0 7px #e0ffe0,
-    0 0 13px #e0ffe0;
+.world-slot.is-instant,
+.world-slot.is-instant .world-viewport {
+  transition: none;
 }
 
-.menu-item[role="button"] {
+.world-slot.is-dragging {
+  z-index: 10;
+  transition:
+    width 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+    height 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.world-slot[data-expanded="true"] {
+  z-index: 2;
+  outline: 1px solid #e0ffe0;
+  outline-offset: 4px;
+}
+
+.world-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.world-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.world-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #101010;
+}
+
+.world-mount {
+  width: 100%;
+  height: 100%;
+}
+
+.world-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: grab;
   touch-action: none;
   user-select: none;
 }
 
-.menu-item:focus-visible,
-.menu-item[aria-pressed="true"] {
+.world-slot.is-dragging .world-cover {
+  cursor: grabbing;
+}
+
+.world-slot[data-expanded="true"] .world-cover {
+  pointer-events: none;
+  cursor: default;
+}
+
+.world-cover:focus-visible,
+.world-collapse:focus-visible {
   outline: 1px solid #e0ffe0;
-  outline-offset: 5px;
+  outline-offset: 4px;
   box-shadow: 0 0 5px 5px rgb(224 255 224 / 24%);
 }
 
-.menu-item.is-dragging {
-  z-index: 1;
-  background: #101010;
-  cursor: grabbing;
+.world-collapse {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #fff;
+  background: rgb(16 16 16 / 82%);
+  color: #e0ffe0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow:
+    0 0 3px rgb(255 255 255 / 50%),
+    0 0 9px rgb(224 255 224 / 24%);
+  transition: opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.world-slot[data-expanded="true"] .world-collapse {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.world-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  margin: 0;
+  color: #e0ffe0;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.portal-error {
+  margin: auto;
+  padding: 16px;
+  color: #e0ffe0;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .visually-hidden {
@@ -162,8 +268,8 @@ body {
 
 .content-frame::before,
 .content-frame::after,
-.menu-item::before,
-.menu-item::after {
+.world-slot::before,
+.world-slot::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -173,13 +279,13 @@ body {
 }
 
 .content-frame::before,
-.menu-item::before {
+.world-slot::before {
   border-color: #fff;
   filter: blur(1px);
 }
 
 .content-frame::after,
-.menu-item::after {
+.world-slot::after {
   box-shadow:
     0 0 3px rgb(255 255 255 / 60%),
     0 0 11px rgb(224 255 224 / 24%),
@@ -188,4 +294,13 @@ body {
 
 @media (max-width: 600px) {
   .masthead { font-size: clamp(21px, 6.1vw, 34px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-stage,
+  .world-slot,
+  .world-viewport,
+  .world-collapse {
+    transition: none;
+  }
 }

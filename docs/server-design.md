@@ -37,10 +37,23 @@ vibehomepage/
 │  └─ server.mjs
 └─ public/
    ├─ index.html
+   ├─ worlds.json
    ├─ css/
    │  └─ style.css
-   └─ js/
-      └─ menu.js
+   ├─ js/
+   │  └─ menu.js
+   ├─ wave-field/
+   │  ├─ index.html
+   │  ├─ wave.css
+   │  └─ wave.js
+   ├─ orbit-lattice/
+   │  └─ main.js
+   ├─ automata-grid/
+   │  ├─ index.html
+   │  ├─ automata.css
+   │  └─ automata.js
+   └─ vector-drift/
+      └─ main.js
 ```
 
 `runtime/` は導入スクリプトが作成し、Git の管理対象から除外する。
@@ -49,8 +62,10 @@ vibehomepage/
 `public/` だけを静的ファイルの公開対象とする。
 `server/`、`runtime/`、`docs/`、`.git/` など、公開用ディレクトリの外にあるファイルは配信しない。
 将来、サーバー側に保存領域を設ける場合も `public/` の外に配置する。
-公開用ファイルは HTML、CSS、JavaScript で構成する。
-ブラウザー側の `public/js/menu.js` はメニューの並べ替えと項目の追加を担当し、ES Modules として読み込む。
+公開用ファイルは HTML、CSS、JavaScript、JSON で構成する。
+ブラウザー側の `public/js/menu.js` は `public/worlds.json` から展示項目を読み込み、縮小・拡大、2D パッキング配置、並べ替えを担当する。
+外部リポジトリを Git サブモジュールなどで追加する場合は、`public/` の直下へディレクトリを配置する。
+サブモジュール内の実体ファイルは `public/` 内に収まるため配信でき、サブモジュール内に生成される `.git` などのドット始まりファイルはパス検証で拒否される。
 
 ## 起動と設定
 
